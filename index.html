@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Meta refresh as a backup (5 seconds) -->
+  <meta http-equiv="refresh" content="5;url=https://toolsax.vercel.app/">
+  <title>Redirecting...</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    }
+    .animated-gradient-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .animated-gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 300%;
+      height: 300%;
+      background: linear-gradient(
+        45deg,
+        #f0f9ff,
+        #e0f2fe,
+        #f0f9ff,
+        #dbeafe
+      );
+      background-size: 200% 200%;
+      animation: gradient-animation 15s ease infinite;
+      z-index: -1;
+    }
+    @keyframes gradient-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen text-slate-900 animated-gradient-bg">
+  <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-2xl max-w-lg w-[90%] text-center border border-slate-200 backdrop-blur-sm relative z-10">
+    <h1 class="text-3xl font-bold mb-4">Redirecting...</h1>
+    
+    <p class="text-base text-slate-600 mb-6 leading-relaxed">
+      This domain is owned by <a id="ownerNameLink" href="https://mdjhs.com/" class="font-bold text-blue-600 hover:text-blue-800 underline">Julfiker Hossen Shebbir</a>
+    </p>
+
+    <p class="text-lg font-medium text-slate-800 mb-4">
+      You will be redirected to <a id="toolsaxNameLink" href="https://toolsax.vercel.app/" class="font-bold text-blue-600 hover:text-blue-800 underline">Toolsax</a> in <span id="count" class="font-bold text-xl text-blue-600">5</span> seconds.
+    </p>
+    
+    <p class="text-sm text-slate-500 mt-4">
+      If you are not redirected automatically, <a id="manual" href="https://toolsax.vercel.app/" class="text-blue-600 hover:text-blue-800 underline font-medium">click here</a>.
+    </p>
+  </div>
+
+  <script>
+    window.onload = function() {
+      // Set the target URL and the owner's URL
+      const targetUrl = 'https://toolsax.vercel.app/';
+      const ownerUrl = 'https://mdjhs.com/';
+      
+      // Set the initial countdown time
+      let secondsLeft = 5;
+
+      // Get the DOM elements
+      const countEl = document.getElementById('count');
+      const manualLinkEl = document.getElementById('manual');
+      const ownerNameLinkEl = document.getElementById('ownerNameLink');
+      const toolsaxNameLinkEl = document.getElementById('toolsaxNameLink');
+
+      // Update the link hrefs to ensure they are correct
+      manualLinkEl.href = targetUrl;
+      ownerNameLinkEl.href = ownerUrl;
+      toolsaxNameLinkEl.href = targetUrl;
+
+      // Start the countdown timer
+      const interval = setInterval(() => {
+        secondsLeft -= 1;
+        
+        if (secondsLeft <= 0) {
+          clearInterval(interval);
+          window.location.replace(targetUrl);
+        } else {
+          countEl.textContent = secondsLeft;
+        }
+      }, 1000); // The interval is 1000ms (1 second)
+    };
+  </script>
+</body>
+    </html>
